@@ -1,33 +1,29 @@
+import React from 'react';
 
-import React, { useState }from 'react'
+import About from './About'
+import Contact from './Contact'
+import Home from './Home'
+import Error from './Error'
+import Menu from './Menu'
+import { Route, Routes } from 'react-router-dom';
+const App = () => {
+
+return (
+<div  className="tc"> 
+
+  <Menu/>
+  <Routes>
+    <Route path="/" element={<Home />}/>
+    <Route path="/about" element={<About />}/>
+    <Route path="/contact" element={<Contact />}/>
+    <Route path="*" element={<Error />}/>
+  </Routes>
+
+  </div>
+);
 
 
-    const App = () => {
-
-
-  const [myName, setMyName] = useState("Naman");
-
-  const changeName = () => {
-
-    let val = myName;
-
-    if (val==="Naman"){
-      setMyName("Nitin Sharma")
-    }else{
-      setMyName("Naman");
-    }
-    
-  }
-
-  console.log(myName);
-  return (
-    <div>
-      <h1>{ myName }</h1>
-      <button className="btn" onClick={changeName}>Click me</button>
-      
-    </div>
-  )
-}
-
+};
+ 
 export default App;
-
+   
